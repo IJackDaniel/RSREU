@@ -1,0 +1,28 @@
+@startuml
+title Автомат прецедента «Управлять медиатекой»
+skinparam shadowing false
+hide empty description
+
+state "Просмотр медиатеки" as View
+state "Поиск композиции" as Search
+state "Подтверждение удаления" as Confirm
+state "Удаление записи" as Delete
+state "Сообщение об отсутствии записи" as Missing
+
+[*] --> View : Раздел открыт
+View : entry / показать список композиций
+View --> Search : Введён поисковый запрос
+Search --> View : Результаты показаны
+View --> Confirm : Выбрано удаление
+Confirm --> View : Отмена удаления
+Confirm --> Delete : Удаление подтверждено [запись существует]
+Confirm --> Missing : Удаление подтверждено [else]
+Delete --> View : Список обновлён
+Missing --> View : Сообщение закрыто
+View --> [*] : Раздел закрыт
+
+note bottom of Delete
+  Удаляется запись медиатеки,
+  а не исходный файл с диска.
+end note
+@enduml

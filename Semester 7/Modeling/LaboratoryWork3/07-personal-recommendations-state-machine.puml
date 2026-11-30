@@ -1,0 +1,34 @@
+@startuml
+title Автомат прецедента «Получать персонализированные рекомендации»
+skinparam shadowing false
+hide empty description
+
+state "Выбор способа рекомендаций" as Choose
+state "Проверка избранного" as Check
+state "Недостаточно предпочтений" as NoPrefs
+state "Формирование профиля" as Profile
+state "Классическая оценка" as Classic
+state "Нейросетевая оценка" as Neural
+state "Отбор и ранжирование" as Rank
+state "Нет подходящих композиций" as Empty
+state "Просмотр рекомендаций" as View
+
+[*] --> Choose
+Choose --> Check : Метод выбран
+Check --> NoPrefs : Проверка завершена [избранное пусто]
+Check --> Profile : Проверка завершена [else]
+Profile --> Classic : Профиль готов [выбран классический метод]
+Profile --> Neural : Профиль готов [else]
+Classic --> Rank : Оценки рассчитаны
+Neural --> Rank : Оценки рассчитаны
+Rank --> View : Отбор завершён [кандидаты есть]
+Rank --> Empty : Отбор завершён [else]
+NoPrefs --> [*] : Сообщение показано
+Empty --> [*] : Сообщение показано
+View --> [*] : Результат просмотрен
+
+note right of Neural
+  Для оценки используются заранее
+  рассчитанные нейросетевые эмбеддинги.
+end note
+@enduml

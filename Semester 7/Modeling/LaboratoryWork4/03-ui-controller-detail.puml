@@ -1,0 +1,47 @@
+@startuml
+title ЛР №4. Подробные граничные и управляющие классы
+skinparam shadowing false
+left to right direction
+hide empty members
+
+package "ui" {
+  class LibraryView <<boundary>> {
+    - selectedTrackId: Long
+    + showTracks(tracks: List<Track>): void
+    + showImportResult(added: int, skipped: int): void
+    + showMessage(message: String): void
+  }
+  class PlayerView <<boundary>> {
+    - displayedTrackId: Long
+    + showCurrentTrack(track: Track): void
+    + showPlaybackState(state: String): void
+    + showError(message: String): void
+  }
+  class RecommendationView <<boundary>> {
+    - selectedMethod: String
+    + showSimilarTracks(tracks: List<Track>): void
+    + showRecommendations(tracks: List<Track>): void
+    + showMessage(message: String): void
+  }
+}
+
+package "controller" {
+  class ImportController <<control>> {
+    + importFiles(paths: List<Path>): void
+    + cancelImport(): void
+  }
+  class PlaybackController <<control>> {
+    - currentTrackId: Long
+    + play(trackId: Long): void
+    + pause(): void
+    + resume(): void
+    + stop(): void
+    + switchTrack(trackId: Long): void
+  }
+  class FavoritesController <<control>> {
+    + addFavorite(trackId: Long): void
+    + removeFavorite(trackId: Long): void
+    + listFavorites(): List<Track>
+  }
+}
+@enduml

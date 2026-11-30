@@ -1,0 +1,66 @@
+@startuml
+title ЛР №4. Отношения между слоями и стратегии рекомендаций
+skinparam shadowing false
+left to right direction
+hide empty members
+
+package "ui" {
+  class LibraryView <<boundary>>
+  class PlayerView <<boundary>>
+  class RecommendationView <<boundary>>
+}
+package "controller" {
+  class ImportController <<control>>
+  class PlaybackController <<control>>
+  class FavoritesController <<control>>
+}
+package "service" {
+  class LibraryService <<control>>
+  class AudioAnalysisService <<control>>
+  class RecommendationService <<control>>
+  class SimilarityCalculator <<control>>
+  interface RecommendationStrategy
+  class ClassicRecommendationStrategy <<control>>
+  class NeuralRecommendationStrategy <<control>>
+}
+package "repository" {
+  interface TrackRepository
+  interface PreferencesRepository
+}
+package "model" {
+  class Track <<entity>>
+  class UserPreferences <<entity>>
+  class AudioFeatures <<entity>>
+  class AudioEmbedding <<entity>>
+}
+
+LibraryView ..> ImportController : <<call>>
+LibraryView ..> FavoritesController : <<call>>
+PlayerView ..> PlaybackController : <<call>>
+RecommendationView ..> RecommendationService : <<call>>
+
+ImportController ..> LibraryService : <<call>>
+PlaybackController ..> LibraryService : <<call>>
+FavoritesController ..> PreferencesRepository : <<call>>
+FavoritesController ..> TrackRepository : <<call>>
+
+LibraryService ..> TrackRepository : <<call>>
+LibraryService ..> AudioAnalysisService : <<call>>
+AudioAnalysisService ..> TrackRepository : <<call>>
+RecommendationService ..> TrackRepository : <<call>>
+RecommendationService ..> PreferencesRepository : <<call>>
+RecommendationService --> RecommendationStrategy : выбирает стратегию
+RecommendationService ..> SimilarityCalculator : <<call>>
+
+RecommendationStrategy <|.. ClassicRecommendationStrategy
+RecommendationStrategy <|.. NeuralRecommendationStrategy
+ClassicRecommendationStrategy ..> SimilarityCalculator : <<call>>
+NeuralRecommendationStrategy ..> SimilarityCalculator : <<call>>
+ClassicRecommendationStrategy ..> TrackRepository : <<call>>
+NeuralRecommendationStrategy ..> TrackRepository : <<call>>
+
+TrackRepository ..> Track : <<use>>
+TrackRepository ..> AudioFeatures : <<use>>
+TrackRepository ..> AudioEmbedding : <<use>>
+PreferencesRepository ..> UserPreferences : <<use>>
+@enduml

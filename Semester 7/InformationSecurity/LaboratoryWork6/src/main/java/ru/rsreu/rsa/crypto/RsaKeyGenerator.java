@@ -18,7 +18,7 @@ public final class RsaKeyGenerator {
         }
         BigInteger modulus = p.multiply(q);
         if (modulus.compareTo(MINIMUM_MODULUS) <= 0) {
-            throw new IllegalArgumentException("Произведение p × q должно быть больше 256 для шифрования байтов UTF-8.");
+            throw new IllegalArgumentException("Произведение p * q должно быть больше 256 для шифрования байтов UTF-8.");
         }
         BigInteger phi = p.subtract(BigInteger.ONE).multiply(q.subtract(BigInteger.ONE));
         BigInteger e = BigInteger.TWO;

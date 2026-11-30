@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<TabPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.rsreu.vigenere.controller.MainController" fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+ <tabs>
+ <Tab text="1. Шифротекст"><fx:include fx:id="ciphertext" source="ciphertext-view.fxml"/></Tab>
+ <Tab text="2. Длина ключа"><ScrollPane fitToWidth="true"><content><fx:include fx:id="keyLength" source="key-length-view.fxml"/></content></ScrollPane></Tab>
+ <Tab text="3. Сдвиги"><ScrollPane fitToWidth="true"><content><fx:include fx:id="shift" source="shift-view.fxml"/></content></ScrollPane></Tab>
+ <Tab text="4. Дешифровка"><fx:include fx:id="decryption" source="decryption-view.fxml"/></Tab>
+ </tabs>
+</TabPane>

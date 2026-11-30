@@ -1,0 +1,35 @@
+@startuml
+title Автомат прецедента «Находить похожие композиции»
+skinparam shadowing false
+hide empty description
+
+state "Ожидание выбора исходного трека" as Idle
+state "Загрузка признаков" as Features
+state "Выбор кандидатов" as Candidates
+state "Расчёт сходства" as Similarity
+state "Ранжирование" as Rank
+state "Результат поиска" as Result
+state "Требуется аудиоанализ" as NeedAnalysis
+state "Нет кандидатов" as Empty
+
+[*] --> Idle
+Idle --> Features : Выбран трек и запрошен поиск
+Features --> Candidates : Признаки получены [признаки есть]
+Features --> NeedAnalysis : Проверка завершена [else]
+Candidates --> Similarity : Отбор завершён [кандидаты есть]
+Candidates --> Empty : Отбор завершён [else]
+Similarity --> Rank : Оценки сходства рассчитаны
+Rank --> Result : Список сформирован
+NeedAnalysis --> Idle : Сообщение закрыто
+Empty --> Idle : Сообщение закрыто
+Result --> Idle : Выбран другой исходный трек
+Result --> [*] : Просмотр завершён
+Idle --> [*] : Поиск отменён
+
+note right of Similarity
+  Классические признаки или
+  эмбеддинги: косинусная мера.
+  Исходный трек исключён
+  из множества кандидатов.
+end note
+@enduml

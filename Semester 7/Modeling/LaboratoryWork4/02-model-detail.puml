@@ -1,0 +1,65 @@
+@startuml
+title ЛР №4. Детальные классы предметной области (model)
+skinparam shadowing false
+left to right direction
+hide empty members
+
+package "model" {
+  class Track <<entity>> {
+    - id: Long
+    - title: String
+    - filePath: Path
+    - durationSeconds: int
+    - artist: Artist
+    - album: Album
+    + getId(): Long
+    + getTitle(): String
+    + getFilePath(): Path
+    + getArtist(): Artist
+    + getAlbum(): Album
+    + isAvailable(): boolean
+  }
+  class Artist <<entity>> {
+    - id: Long
+    - name: String
+    + getId(): Long
+    + getName(): String
+  }
+  class Album <<entity>> {
+    - id: Long
+    - title: String
+    - releaseYear: Integer
+    + getId(): Long
+    + getTitle(): String
+  }
+  class AudioFeatures <<entity>> {
+    - id: Long
+    - featureVector: List<Double>
+    - tempoBpm: Double
+    - analysisVersion: String
+    + getFeatureVector(): List<Double>
+    + getTempoBpm(): Double
+    + isCurrent(version: String): boolean
+  }
+  class AudioEmbedding <<entity>> {
+    - id: Long
+    - vector: List<Double>
+    - modelVersion: String
+    + getVector(): List<Double>
+    + getModelVersion(): String
+    + isCurrent(version: String): boolean
+  }
+  class UserPreferences <<entity>> {
+    - favoriteTrackIds: Set<Long>
+    + addFavorite(trackId: Long): void
+    + removeFavorite(trackId: Long): void
+    + isFavorite(trackId: Long): boolean
+    + getFavoriteTrackIds(): Set<Long>
+  }
+}
+
+note bottom of UserPreferences
+  В локальной модели используется один профиль
+  предпочтений; отдельная регистрация не требуется.
+end note
+@enduml

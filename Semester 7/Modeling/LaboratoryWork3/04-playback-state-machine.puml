@@ -1,0 +1,39 @@
+
+@startuml
+title Автомат прецедента «Воспроизводить композиции»
+skinparam shadowing false
+hide empty description
+
+state "Остановлен" as Stopped
+state "Загрузка файла" as Loading
+state "Воспроизводится" as Playing
+state "На паузе" as Paused
+state "Ошибка открытия файла" as Error
+
+[*] --> Stopped
+
+Stopped --> Loading : Выбран трек / открыть файл
+
+Loading --> Playing : Загрузка завершена [файл доступен]
+Loading --> Error : Загрузка завершена [else]
+
+Error --> Stopped : Сообщение показано
+
+Playing : do / воспроизводить аудиопоток
+Paused : entry / сохранить позицию воспроизведения
+
+Playing --> Paused : Нажата пауза / приостановить поток
+Paused --> Playing : Нажато продолжение / возобновить поток
+
+Playing --> Loading : Выбран другой трек / остановить текущий
+Paused --> Loading : Выбран другой трек / остановить текущий
+
+Playing --> Stopped : Нажата остановка / остановить поток
+Paused --> Stopped : Нажата остановка / остановить поток
+
+Playing --> Loading : Композиция завершилась [автопереход включён и есть следующий трек] / выбрать следующий
+Playing --> Stopped : Композиция завершилась [else]
+
+Stopped --> [*] : Сеанс закрыт
+
+@enduml

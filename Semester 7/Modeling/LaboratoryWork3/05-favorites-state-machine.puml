@@ -1,0 +1,22 @@
+@startuml
+title Автомат прецедента «Управлять избранным»
+skinparam shadowing false
+hide empty description
+
+state "Просмотр избранного" as View
+state "Проверка выбранной композиции" as Check
+state "Добавление в избранное" as Add
+state "Удаление из избранного" as Remove
+state "Уведомление о повторном добавлении" as Already
+
+[*] --> View : Раздел открыт
+View : entry / отобразить избранные композиции
+View --> Check : Выбрано добавление
+Check --> Add : Проверка завершена [не в избранном]
+Check --> Already : Проверка завершена [else]
+Add --> View : Список обновлён
+Already --> View : Уведомление закрыто
+View --> Remove : Выбрано удаление [композиция в избранном]
+Remove --> View : Список обновлён
+View --> [*] : Раздел закрыт
+@enduml

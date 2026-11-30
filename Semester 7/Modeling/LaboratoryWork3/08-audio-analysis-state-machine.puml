@@ -1,0 +1,36 @@
+@startuml
+title Вспомогательный автомат «Анализ аудио»
+skinparam shadowing false
+hide empty description
+
+state "Проверка результатов" as Check
+state "Загрузка аудиофайла" as Load
+state "Предобработка аудио" as Preprocess
+state "Расчёт признаков и эмбеддинга" as Compute {
+    state "Вычисление акустических признаков" as Features
+    state "Получение нейросетевого эмбеддинга" as Embedding
+    state ForkStart <<fork>>
+    state ForkEnd <<join>>
+    [*] --> ForkStart
+    ForkStart --> Features
+    ForkStart --> Embedding
+    Features --> ForkEnd
+    Embedding --> ForkEnd
+    ForkEnd --> [*]
+}
+state "Сохранение результатов" as Save
+state "Актуальные результаты уже есть" as Reuse
+state "Ошибка анализа" as Error
+
+[*] --> Check
+Check --> Reuse : Проверка завершена [результаты актуальны]
+Check --> Load : Проверка завершена [else]
+Load --> Preprocess : Файл загружен
+Load --> Error : Ошибка чтения файла
+Preprocess --> Compute : Предобработка завершена
+Preprocess --> Error : Ошибка предобработки
+Compute --> Save : Вычисления завершены
+Save --> [*] : Данные сохранены
+Reuse --> [*] : Повторный анализ не нужен
+Error --> [*] : Ошибка зарегистрирована
+@enduml

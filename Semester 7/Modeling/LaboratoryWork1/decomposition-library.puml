@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Управлять\nмедиатекой" as Library
+    usecase "Просмотреть\nбиблиотеку" as View
+    usecase "Найти\nкомпозицию" as Search
+    usecase "Удалить\nкомпозицию" as Delete
+}
+
+User -- Library
+Library ..> View : <<include>>
+Search ..> Library : <<extend>>
+Delete ..> Library : <<extend>>
+
+note right of Library
+  Точки расширения:
+  - поиск композиции;
+  - управление выбранной композицией.
+
+  Условия:
+  Search - пользователь ввёл запрос.
+  Delete - пользователь выбрал удаление.
+end note
+
+@enduml

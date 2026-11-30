@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Импортировать\nкомпозиции" as UC1
+    usecase "Управлять\nмедиатекой" as UC2
+    usecase "Воспроизводить\nкомпозиции" as UC3
+    usecase "Управлять\nизбранным" as UC4
+    usecase "Находить похожие\nкомпозиции" as UC5
+    usecase "Получать персонализированные\nрекомендации" as UC6
+}
+
+User -- UC1
+User -- UC2
+User -- UC3
+User -- UC4
+User -- UC5
+User -- UC6
+
+@enduml

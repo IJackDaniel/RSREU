@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Воспроизводить\nкомпозиции" as Play
+    usecase "Открыть\nаудиофайл" as Open
+    usecase "Начать\nвоспроизведение" as Start
+    usecase "Приостановить\nвоспроизведение" as Pause
+    usecase "Возобновить\nвоспроизведение" as Resume
+    usecase "Переключить\nкомпозицию" as Next
+}
+
+User -- Play
+Play ..> Open : <<include>>
+Play ..> Start : <<include>>
+Pause ..> Play : <<extend>>
+Resume ..> Play : <<extend>>
+Next ..> Play : <<extend>>
+
+note right of Play
+  Точки расширения:
+  - управление текущим воспроизведением;
+  - выбор следующей композиции.
+
+  Условия:
+  Pause - пользователь нажал паузу.
+  Resume - плеер на паузе,
+           пользователь нажал продолжить.
+  Next - пользователь выбрал другой трек.
+end note
+
+@enduml

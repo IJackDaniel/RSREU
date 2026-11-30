@@ -1,0 +1,6 @@
+.root { -fx-font-family: "Segoe UI"; -fx-font-size: 13px; -fx-base: #f5f7fa; -fx-background: #f5f7fa; }
+.page { -fx-padding: 18; -fx-background-color: #f5f7fa; }
+.button { -fx-cursor: hand; -fx-padding: 7 12; }
+.chart-bar { -fx-bar-fill: #547aa5; }
+.text-area, .table-view { -fx-background-radius: 4; }
+.tab { -fx-padding: 8 14; }

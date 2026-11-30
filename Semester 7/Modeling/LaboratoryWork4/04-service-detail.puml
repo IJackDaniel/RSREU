@@ -1,0 +1,39 @@
+@startuml
+title ЛР №4. Подробные классы прикладной логики
+skinparam shadowing false
+left to right direction
+hide empty members
+
+package "service" {
+  class LibraryService <<control>> {
+    + importFiles(paths: List<Path>): void
+    + listTracks(): List<Track>
+    + searchByMetadata(query: String): List<Track>
+    + removeTrack(trackId: Long): void
+    + getTrack(trackId: Long): Optional<Track>
+  }
+  class AudioAnalysisService <<control>> {
+    + enqueueAnalysis(trackId: Long): void
+    + analyze(trackId: Long): void
+    + hasCurrentAnalysis(trackId: Long): boolean
+  }
+  class RecommendationService <<control>> {
+    + findSimilar(trackId: Long, limit: int): List<Track>
+    + recommend(preferences: UserPreferences, method: String, limit: int): List<Track>
+    - rank(scores: Map<Long, Double>, limit: int): List<Track>
+  }
+  class SimilarityCalculator <<control>> {
+    + cosineSimilarity(first: List<Double>, second: List<Double>): double
+    + euclideanDistance(first: List<Double>, second: List<Double>): double
+  }
+  interface RecommendationStrategy {
+    + scoreCandidates(candidates: List<Track>, preferences: UserPreferences): Map<Long, Double>
+  }
+  class ClassicRecommendationStrategy <<control>> {
+    + scoreCandidates(candidates: List<Track>, preferences: UserPreferences): Map<Long, Double>
+  }
+  class NeuralRecommendationStrategy <<control>> {
+    + scoreCandidates(candidates: List<Track>, preferences: UserPreferences): Map<Long, Double>
+  }
+}
+@enduml

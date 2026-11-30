@@ -1,0 +1,41 @@
+
+@startuml
+title Автомат прецедента «Импортировать композиции»
+skinparam shadowing false
+hide empty description
+
+state "Ожидание выбора файлов" as Idle
+state "Проверка очередного файла" as Check
+state "Извлечение метаданных" as Metadata
+state "Регистрация композиции" as Register
+state "Постановка на анализ" as Queue
+state "Переход к следующему файлу" as Next
+state "Подготовка итога импорта" as Result
+
+[*] --> Idle
+
+Idle --> Check : Файлы выбраны [список не пуст]
+Idle --> Result : Импорт отменён
+
+Check --> Metadata : Проверка завершена [формат поддерживается]
+Check --> Next : Проверка завершена [else] / учесть пропущенный файл
+
+Metadata --> Register : Метаданные получены
+
+Register --> Queue : Запись сохранена [анализ требуется]
+Register --> Next : Запись сохранена [else]
+
+Queue --> Next : Задача анализа поставлена в очередь
+
+Next --> Check : [есть следующий файл]
+Next --> Result : [else]
+
+Result --> [*] : Итог показан пользователю
+
+note right of Queue
+  Анализ запускается отдельно.
+  Импорт не ожидает завершения
+  нейросетевых вычислений.
+end note
+
+@enduml

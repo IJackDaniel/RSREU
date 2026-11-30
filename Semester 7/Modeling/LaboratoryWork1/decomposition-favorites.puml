@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Управлять\nизбранным" as Favorites
+    usecase "Просмотреть\nизбранное" as View
+    usecase "Добавить композицию\nв избранное" as Add
+    usecase "Удалить композицию\nиз избранного" as Remove
+}
+
+User -- Favorites
+Favorites ..> View : <<include>>
+Add ..> Favorites : <<extend>>
+Remove ..> Favorites : <<extend>>
+
+note right of Favorites
+  Точки расширения:
+  - изменение статуса композиции;
+  - управление списком избранного.
+
+  Условия:
+  Add - композиция не в избранном.
+  Remove - композиция уже в избранном.
+end note
+
+@enduml

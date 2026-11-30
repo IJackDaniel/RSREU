@@ -1,0 +1,29 @@
+@startuml
+title ЛР №4. Подробные интерфейсы доступа к данным
+skinparam shadowing false
+hide empty members
+
+package "repository" {
+  interface TrackRepository {
+    + save(track: Track): Track
+    + findById(id: Long): Optional<Track>
+    + findAll(): List<Track>
+    + searchByMetadata(query: String): List<Track>
+    + deleteById(id: Long): void
+    + findFeatures(trackId: Long): Optional<AudioFeatures>
+    + findEmbedding(trackId: Long): Optional<AudioEmbedding>
+    + saveFeatures(trackId: Long, features: AudioFeatures): void
+    + saveEmbedding(trackId: Long, embedding: AudioEmbedding): void
+  }
+  interface PreferencesRepository {
+    + load(): UserPreferences
+    + save(preferences: UserPreferences): void
+  }
+}
+
+note right of TrackRepository
+  Интерфейсы описывают контракт хранения.
+  Конкретная реализация БД в данной
+  учебной модели не детализируется.
+end note
+@enduml

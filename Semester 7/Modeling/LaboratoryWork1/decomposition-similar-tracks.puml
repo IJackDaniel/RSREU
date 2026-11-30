@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Находить похожие\nкомпозиции" as Similar
+    usecase "Получить признаки\nисходной композиции" as Features
+    usecase "Вычислить сходство\nкомпозиций" as Compare
+    usecase "Ранжировать\nрезультаты поиска" as Rank
+    usecase "Отобразить похожие\nкомпозиции" as Display
+}
+
+User -- Similar
+Similar ..> Features : <<include>>
+Similar ..> Compare : <<include>>
+Similar ..> Rank : <<include>>
+Similar ..> Display : <<include>>
+
+note right of Features
+  Используются сохранённые
+  акустические признаки
+  или нейросетевые эмбеддинги.
+end note
+
+@enduml

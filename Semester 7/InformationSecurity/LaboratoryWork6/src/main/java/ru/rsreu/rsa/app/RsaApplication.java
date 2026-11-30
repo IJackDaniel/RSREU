@@ -12,7 +12,7 @@ public final class RsaApplication extends Application {
         Scene scene = new Scene(loader.load(), 960, 740);
         scene.getStylesheets().add(getClass().getResource("/ru/rsreu/rsa/css/style.css").toExternalForm());
         stage.setScene(scene);
-        stage.setTitle("ЛР №4 — RSA (вариант 2)");
+        stage.setTitle("ЛР №6 - RSA (вариант 2), бригада №2, Афонин Д.О., Барышев Г.А.");
         stage.setMinWidth(790);
         stage.setMinHeight(610);
         stage.show();

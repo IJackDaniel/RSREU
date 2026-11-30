@@ -41,7 +41,8 @@ public final class TextEncryptionService {
     }
 
     public TextOperationResult decryptText(String encoded, RsaKeyPair key, int blockSize) {
-        if (encoded == null || encoded.isBlank()) throw new IllegalArgumentException("Введите числовые блоки шифротекста.");
+        if (encoded == null || encoded.isBlank())
+            throw new IllegalArgumentException("Введите числовые блоки шифротекста.");
         TextBlockCodec.validateBlockSize(blockSize, key.modulus());
         String[] tokens = encoded.strip().split("\\s+");
         ByteArrayOutputStream paddedBytes = new ByteArrayOutputStream();

@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Импортировать\nкомпозиции" as Import
+    usecase "Обнаружить\nаудиофайлы" as Detect
+    usecase "Проверить\nформат файла" as Validate
+    usecase "Извлечь\nметаданные" as Metadata
+    usecase "Добавить\nв медиатеку" as Save
+    usecase "Проанализировать\nаудио" as Analyze
+}
+
+User -- Import
+Import ..> Detect : <<include>>
+Import ..> Validate : <<include>>
+Import ..> Metadata : <<include>>
+Import ..> Save : <<include>>
+Analyze ..> Import : <<extend>>
+
+note right of Analyze
+  Условие: отсутствуют
+  актуальные результаты
+  анализа аудио.
+
+  Точка расширения:
+  после добавления
+  композиции в медиатеку.
+end note
+
+@enduml

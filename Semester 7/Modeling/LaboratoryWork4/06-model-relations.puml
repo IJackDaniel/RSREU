@@ -1,0 +1,36 @@
+
+@startuml
+title ЛР №4. Отношения между классами предметной области
+
+skinparam shadowing false
+left to right direction
+hide empty members
+
+class Track <<entity>>
+class Artist <<entity>>
+class Album <<entity>>
+class AudioFeatures <<entity>>
+class AudioEmbedding <<entity>>
+class UserPreferences <<entity>>
+
+UserPreferences "0..1" -- "0..*" Track : отмечает как избранное
+
+Track "0..*" --> "1" Artist : исполняется
+Track "0..*" --> "0..1" Album : входит в альбом
+
+Track "1" *-- "0..1" AudioFeatures : результаты анализа
+Track "1" *-- "0..1" AudioEmbedding : эмбеддинг
+
+note bottom of UserPreferences
+  Используется один локальный профиль.
+  Избранное хранится как набор ID треков.
+  Удаление отметки не удаляет Track.
+end note
+
+note bottom of AudioEmbedding
+  При удалении записи Track
+  связанные результаты анализа
+  также удаляются из хранилища.
+end note
+
+@enduml

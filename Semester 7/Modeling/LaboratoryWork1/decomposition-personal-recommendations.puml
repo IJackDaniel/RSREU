@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+
+actor "Пользователь" as User
+
+rectangle "Рекомендательная система музыкальных композиций" {
+    usecase "Получать персонализированные\nрекомендации" as Recommend
+    usecase "Получить избранные\nкомпозиции" as Favorites
+    usecase "Сформировать профиль\nпредпочтений" as Profile
+    usecase "Оценить\nкомпозиции" as Evaluate
+    usecase "Ранжировать\nкомпозиции" as Rank
+    usecase "Применить\nклассический метод" as Classic
+    usecase "Применить\nнейросетевой метод" as Neural
+}
+
+User -- Recommend
+Recommend ..> Favorites : <<include>>
+Recommend ..> Profile : <<include>>
+Recommend ..> Evaluate : <<include>>
+Recommend ..> Rank : <<include>>
+Classic ..> Evaluate : <<extend>>
+Neural ..> Evaluate : <<extend>>
+
+note right of Evaluate
+  Точка расширения:
+  выбор метода оценки композиций.
+
+  Классический метод:
+  при выборе классического алгоритма.
+
+  Нейросетевой метод:
+  при выборе нейросетевого алгоритма.
+end note
+
+@enduml

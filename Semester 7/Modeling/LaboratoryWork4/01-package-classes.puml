@@ -1,0 +1,42 @@
+@startuml
+title ЛР №4. Структура классов по пакетам
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+
+package "model" {
+  class Track
+  class Artist
+  class Album
+  class AudioFeatures
+  class AudioEmbedding
+  class UserPreferences
+}
+
+package "ui" {
+  class LibraryView
+  class PlayerView
+  class RecommendationView
+}
+
+package "controller" {
+  class ImportController
+  class PlaybackController
+  class FavoritesController
+}
+
+package "service" {
+  class LibraryService
+  class AudioAnalysisService
+  class RecommendationService
+  class SimilarityCalculator
+  interface RecommendationStrategy
+  class ClassicRecommendationStrategy
+  class NeuralRecommendationStrategy
+}
+
+package "repository" {
+  interface TrackRepository
+  interface PreferencesRepository
+}
+@enduml

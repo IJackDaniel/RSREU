@@ -1,0 +1,28 @@
+@startuml
+title Общий сценарий работы пользователя с музыкальной системой
+skinparam shadowing false
+hide empty description
+
+state "Ожидание выбора функции" as Waiting
+state "Импорт композиций" as Import
+state "Управление медиатекой" as Library
+state "Воспроизведение" as Playback
+state "Управление избранным" as Favorites
+state "Поиск похожих композиций" as Similar
+state "Персонализированные рекомендации" as Recommend
+
+[*] --> Waiting
+Waiting --> Import : Выбран импорт
+Import --> Waiting : Импорт завершён
+Waiting --> Library : Выбрана медиатека
+Library --> Waiting : Раздел закрыт
+Waiting --> Playback : Выбрано воспроизведение
+Playback --> Waiting : Сеанс завершён
+Waiting --> Favorites : Выбрано избранное
+Favorites --> Waiting : Раздел закрыт
+Waiting --> Similar : Выбран поиск похожих
+Similar --> Waiting : Поиск завершён
+Waiting --> Recommend : Выбраны рекомендации
+Recommend --> Waiting : Результат просмотрен
+Waiting --> [*] : Приложение закрыто
+@enduml
