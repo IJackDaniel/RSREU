@@ -35,10 +35,10 @@ public class MainController {
     @FXML
     private void initialize() {
         operationBox.getItems().addAll(
-                "1. Открытый ключ Алисы: 5G",
-                "2. Открытый ключ Боба: 16G",
-                "3. Секрет Алисы: 5B",
-                "4. Секрет Боба: 16A"
+                "1. Открытый ключ Алисы",
+                "2. Открытый ключ Боба",
+                "3. Секрет Алисы",
+                "4. Секрет Боба"
         );
         operationBox.getSelectionModel().selectedIndexProperty().addListener(
                 (observable, oldValue, newValue) -> showSelectedSteps());
@@ -63,24 +63,24 @@ public class MainController {
             DiffieHellmanService service = new DiffieHellmanService();
             lastResult = service.exchange(curve, basePoint, aliceSecret, bobSecret);
 
-            curveStatusLabel.setText("Кривая корректна; (4a³ + 27b²) mod p = "
+            curveStatusLabel.setText("Кривая корректна; (4a^3 + 27b^2) mod p = "
                     + curve.getDiscriminant() + "; G принадлежит кривой");
-            alicePublicLabel.setText("A = k₁G = " + lastResult.alicePublic());
-            bobPublicLabel.setText("B = k₂G = " + lastResult.bobPublic());
-            aliceSharedLabel.setText("K₁ = k₁B = " + lastResult.aliceShared());
-            bobSharedLabel.setText("K₂ = k₂A = " + lastResult.bobShared());
+            alicePublicLabel.setText("A = k1G = " + lastResult.alicePublic());
+            bobPublicLabel.setText("B = k2G = " + lastResult.bobPublic());
+            aliceSharedLabel.setText("K1 = k1B = " + lastResult.aliceShared());
+            bobSharedLabel.setText("K2 = k2A = " + lastResult.bobShared());
             matchLabel.setText("Общие секреты совпадают: " + lastResult.aliceShared());
             errorLabel.setText("");
             operationBox.getSelectionModel().selectFirst();
             showSelectedSteps();
         } catch (IllegalArgumentException | IllegalStateException exception) {
             lastResult = null;
-            curveStatusLabel.setText("—");
-            alicePublicLabel.setText("—");
-            bobPublicLabel.setText("—");
-            aliceSharedLabel.setText("—");
-            bobSharedLabel.setText("—");
-            matchLabel.setText("—");
+            curveStatusLabel.setText("-");
+            alicePublicLabel.setText("-");
+            bobPublicLabel.setText("-");
+            aliceSharedLabel.setText("-");
+            bobSharedLabel.setText("-");
+            matchLabel.setText("-");
             stepsArea.clear();
             errorLabel.setText("Ошибка: " + exception.getMessage());
         }
@@ -103,7 +103,7 @@ public class MainController {
         try {
             return new BigInteger(field.getText().trim());
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Поле «" + name + "» должно содержать целое число.");
+            throw new IllegalArgumentException("Поле '" + name + "' должно содержать целое число.");
         }
     }
 }
